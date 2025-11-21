@@ -38,11 +38,12 @@ app.post('/start', (req, res) => {
     return res.json({ error: 'Attack already in progress' });
   }
 
+  const body = req.body || {};
   const config = {
-    requestsPerSecond: req.body.requestsPerSecond || attackConfig.requestsPerSecond,
-    duration: req.body.duration || attackConfig.duration,
-    endpoint: req.body.endpoint || attackConfig.endpoint,
-    method: req.body.method || attackConfig.method
+    requestsPerSecond: body.requestsPerSecond || attackConfig.requestsPerSecond,
+    duration: body.duration || attackConfig.duration,
+    endpoint: body.endpoint || attackConfig.endpoint,
+    method: body.method || attackConfig.method
   };
 
   startAttack(config);
